@@ -82,7 +82,16 @@ tailscale status
 ```bash
 sudo snap install --classic opentofu
 sudo apt install -y genisoimage                         # mkisofs, for cloud-init disks
+sudo apt install -y ansible                             # node configuration
 ssh-keygen -t ed25519 -f ~/.ssh/justalab_ed25519 -N ""  # key used only for lab VMs
 ```
 
-Next: provision the VMs following the [infra README](https://github.com/just-a-lab/infra#usage).
+Next: provision and configure the VMs following the [infra README](https://github.com/just-a-lab/infra#usage):
+
+```bash
+cd infra/tofu && tofu init && tofu apply
+cd ../ansible
+ansible-galaxy collection install -r requirements.yml
+ansible-playbook playbooks/ping.yml
+ansible-playbook playbooks/site.yml
+```

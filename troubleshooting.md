@@ -2,6 +2,12 @@
 
 Problems found while building the lab, newest first. Each entry: symptom, cause, fix.
 
+## Ansible deprecation warning: `INJECT_FACTS_AS_VARS`
+
+- **Symptom:** `ansible-playbook` prints *INJECT_FACTS_AS_VARS default to `True` is deprecated ... will be removed from ansible-core version 2.24*, pointing at a task that uses `ansible_swaptotal_mb`.
+- **Cause:** facts read as top-level variables (`ansible_<fact>`) will stop being injected in ansible-core 2.24.
+- **Fix:** read facts through the `ansible_facts` dictionary, without the `ansible_` prefix: `ansible_facts['swaptotal_mb']`. A similar warning about `to_native` comes from inside the `ansible.posix` collection, not from this code; it goes away when the collection is updated (`ansible-galaxy collection install ansible.posix --upgrade`).
+
 ## Re-running `tofu apply` fails: "domain 'k3s-...' already exists"
 
 - **Symptom:** after a failed apply (for example the AppArmor error below), the next `tofu apply` fails with `operation failed: domain 'k3s-cp-1' already exists with uuid ...`.
